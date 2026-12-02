@@ -1,0 +1,25 @@
+name: Trivy Image Scan
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Scan container image with Trivy
+        uses: aquasecurity/trivy-action@0.33.1
+        with:
+          image-ref: python:3.12-alpine
+          format: json
+          output: trivy-report.json
+          exit-code: "0"
+
+      - name: Save scan report
+        uses: actions/upload-artifact@v4
+        with:
+          name: trivy-report
+          path: trivy-report.json
