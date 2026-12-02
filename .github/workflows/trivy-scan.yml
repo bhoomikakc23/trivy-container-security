@@ -23,3 +23,17 @@ jobs:
         with:
           name: trivy-report
           path: trivy-report.json
+
+      - name: Email scan report
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: smtp.gmail.com
+          server_port: 465
+          secure: true
+          username: ${{ secrets.EMAIL_USERNAME }}
+          password: ${{ secrets.EMAIL_PASSWORD }}
+          from: ${{ secrets.EMAIL_USERNAME }}
+          to: ${{ secrets.TEAM_EMAIL }}
+          subject: Trivy Container Image Scan Report
+          body: Trivy scan completed. The JSON report is attached.
+          attachments: trivy-report.json
